@@ -1,0 +1,18 @@
+{
+  "agent_name": "Architecture Advisor Agent",
+  "agent_id": "69a16f49c630aea0386ccce2",
+  "description": "Analyzes user's use case description against four reference documents via RAG retrieval. Synthesizes a complete agent architecture recommendation including agent pattern, model assignments, KB configuration advice, and tool connectors.",
+  "agent_type": "json",
+  "accessor": "result",
+  "auto_generated": true,
+  "response_schema": {
+    "recommendation": "string",
+    "architecture_pattern": "string",
+    "summary": "string"
+  },
+  "example_response": {
+    "recommendation": "The complete architecture recommendation in structured markdown format with sections for Architecture Pattern, Agents Table, Knowledge Base Advice, Tool Connectors, and Reasoning",
+    "architecture_pattern": "The recommended pattern: Single Agent, Manager-Subagent, Independent Agents, or Hybrid",
+    "summary": "A brief 1-2 sentence summary of the recommendation"
+  }
+}

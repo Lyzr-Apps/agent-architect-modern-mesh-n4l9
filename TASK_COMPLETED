@@ -1,0 +1,23 @@
+UI generation complete for Lyzr Agent Studio Architecture Advisor.
+
+Files created:
+- app/page.tsx - Main page with state management, agent calls, ErrorBoundary
+- app/sections/ChatSidebar.tsx - Sidebar with consultation history + KB upload
+- app/sections/ChatArea.tsx - Chat messages, input area, welcome state, skeleton loader
+- app/sections/RecommendationCard.tsx - Structured recommendation display with collapsible sections, pattern badge, markdown/table rendering, copy to clipboard
+
+Features:
+- Chat-centric layout with sidebar for consultation history
+- Structured recommendation cards with collapsible sections
+- Architecture pattern badge (color-coded by pattern type)
+- Markdown rendering with table support
+- Copy recommendation to clipboard
+- Knowledge base upload section in sidebar
+- Skeleton loading state
+- Welcome state with example chips
+- Error handling with retry
+- localStorage persistence for consultation history
+- Sample data toggle
+- Agent status indicator
+- Responsive design with mobile sidebar
+- Session management per consultation
