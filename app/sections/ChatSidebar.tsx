@@ -1,13 +1,16 @@
 'use client'
 
-import React, { useState, useRef } from 'react'
-import { FiPlus, FiMessageSquare, FiClock, FiTrash2, FiUpload, FiFile, FiBook, FiX, FiChevronDown, FiChevronRight } from 'react-icons/fi'
+import React, { useState } from 'react'
+import { FiPlus, FiMessageSquare, FiClock, FiTrash2, FiX, FiChevronDown, FiChevronRight, FiGitMerge, FiCpu, FiDatabase, FiLayers, FiTool } from 'react-icons/fi'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
-import { uploadAndTrainDocument, getDocuments } from '@/lib/ragKnowledgeBase'
-import type { RAGDocument } from '@/lib/ragKnowledgeBase'
 
-const RAG_ID = '69a16f2200c2d274880f0051'
+const SUB_AGENTS = [
+  { name: 'Model Selection Advisor', icon: FiCpu, description: 'LLM provider, model, temperature', color: 'text-blue-600 bg-blue-50 border-blue-200' },
+  { name: 'Agent Creation Advisor', icon: FiTool, description: 'Agent types, tools, configurations', color: 'text-emerald-600 bg-emerald-50 border-emerald-200' },
+  { name: 'Knowledge Base Advisor', icon: FiDatabase, description: 'RAG setup, document ingestion', color: 'text-purple-600 bg-purple-50 border-purple-200' },
+  { name: 'Orchestration Advisor', icon: FiLayers, description: 'Architecture pattern, workflow', color: 'text-orange-600 bg-orange-50 border-orange-200' },
+]
 
 interface Consultation {
   id: string
@@ -46,44 +49,7 @@ export default function ChatSidebar({
   isMobileOpen,
   onCloseMobile,
 }: ChatSidebarProps) {
-  const [kbExpanded, setKbExpanded] = useState(false)
-  const [uploading, setUploading] = useState(false)
-  const [uploadMsg, setUploadMsg] = useState('')
-  const [documents, setDocuments] = useState<RAGDocument[]>([])
-  const [docsLoaded, setDocsLoaded] = useState(false)
-  const fileInputRef = useRef<HTMLInputElement>(null)
-
-  const loadDocuments = async () => {
-    const result = await getDocuments(RAG_ID)
-    if (result.success && Array.isArray(result?.documents)) {
-      setDocuments(result.documents)
-    }
-    setDocsLoaded(true)
-  }
-
-  const handleKbToggle = () => {
-    const next = !kbExpanded
-    setKbExpanded(next)
-    if (next && !docsLoaded) {
-      loadDocuments()
-    }
-  }
-
-  const handleUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]
-    if (!file) return
-    setUploading(true)
-    setUploadMsg('')
-    const result = await uploadAndTrainDocument(RAG_ID, file)
-    if (result.success) {
-      setUploadMsg('Document uploaded successfully')
-      await loadDocuments()
-    } else {
-      setUploadMsg(result?.error ?? 'Upload failed')
-    }
-    setUploading(false)
-    if (fileInputRef.current) fileInputRef.current.value = ''
-  }
+  const [archExpanded, setArchExpanded] = useState(false)
 
   const formatDate = (dateStr: string) => {
     try {
@@ -109,7 +75,7 @@ export default function ChatSidebar({
       <div className="p-4 border-b border-border/50">
         <div className="flex items-center justify-between mb-3">
           <div className="flex items-center gap-2">
-            <FiBook className="w-5 h-5 text-primary" />
+            <FiGitMerge className="w-5 h-5 text-primary" />
             <span className="font-semibold text-sm text-foreground">Consultations</span>
           </div>
           <button
@@ -166,63 +132,55 @@ export default function ChatSidebar({
         </div>
       </ScrollArea>
 
-      {/* Knowledge Base Section */}
+      {/* Agent Architecture Panel */}
       <div className="border-t border-border/50">
         <button
-          onClick={handleKbToggle}
+          onClick={() => setArchExpanded(!archExpanded)}
           className="w-full flex items-center justify-between p-3 hover:bg-muted/40 transition-colors text-sm"
         >
           <div className="flex items-center gap-2">
-            <FiFile className="w-4 h-4 text-muted-foreground" />
-            <span className="font-medium text-foreground/80">Knowledge Base</span>
+            <FiGitMerge className="w-4 h-4 text-muted-foreground" />
+            <span className="font-medium text-foreground/80">Agent Architecture</span>
           </div>
-          {kbExpanded ? <FiChevronDown className="w-4 h-4 text-muted-foreground" /> : <FiChevronRight className="w-4 h-4 text-muted-foreground" />}
+          {archExpanded ? <FiChevronDown className="w-4 h-4 text-muted-foreground" /> : <FiChevronRight className="w-4 h-4 text-muted-foreground" />}
         </button>
-        {kbExpanded && (
+        {archExpanded && (
           <div className="px-3 pb-3 space-y-2">
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".pdf,.docx,.txt"
-              onChange={handleUpload}
-              className="hidden"
-              id="kb-upload"
-            />
-            <Button
-              variant="outline"
-              size="sm"
-              className="w-full gap-2 text-xs rounded-xl"
-              onClick={() => fileInputRef.current?.click()}
-              disabled={uploading}
-            >
-              {uploading ? (
-                <span className="flex items-center gap-2">
-                  <span className="w-3 h-3 border-2 border-current border-t-transparent rounded-full animate-spin" />
-                  Uploading...
-                </span>
-              ) : (
-                <>
-                  <FiUpload className="w-3.5 h-3.5" />
-                  Upload Document
-                </>
-              )}
-            </Button>
-            {uploadMsg && (
-              <p className={`text-xs px-1 ${uploadMsg.includes('success') ? 'text-green-600' : 'text-destructive'}`}>
-                {uploadMsg}
-              </p>
-            )}
-            {Array.isArray(documents) && documents.length > 0 && (
-              <div className="space-y-1 max-h-32 overflow-y-auto">
-                {documents.map((doc, i) => (
-                  <div key={doc?.id ?? i} className="flex items-center gap-2 text-xs p-1.5 rounded-lg bg-muted/40">
-                    <FiFile className="w-3 h-3 text-muted-foreground shrink-0" />
-                    <span className="truncate text-foreground/70">{doc?.fileName ?? 'Document'}</span>
-                  </div>
-                ))}
+            {/* Manager */}
+            <div className="p-2.5 rounded-xl bg-primary/5 border border-primary/20">
+              <div className="flex items-center gap-2 mb-1">
+                <FiGitMerge className="w-3.5 h-3.5 text-primary" />
+                <span className="text-xs font-semibold text-primary">Architecture Manager</span>
               </div>
-            )}
-            <p className="text-[10px] text-muted-foreground">PDF, DOCX, TXT supported</p>
+              <p className="text-[10px] text-muted-foreground leading-relaxed">GPT-4.1 -- Orchestrates all 4 advisors and synthesizes recommendations</p>
+            </div>
+
+            {/* Connector line */}
+            <div className="flex justify-center">
+              <div className="w-px h-3 bg-border" />
+            </div>
+
+            {/* Sub-agents */}
+            <div className="space-y-1.5">
+              {SUB_AGENTS.map((agent) => {
+                const Icon = agent.icon
+                return (
+                  <div key={agent.name} className={`p-2 rounded-lg border ${agent.color}`}>
+                    <div className="flex items-center gap-2">
+                      <Icon className="w-3 h-3 shrink-0" />
+                      <div className="min-w-0">
+                        <p className="text-[11px] font-medium truncate">{agent.name}</p>
+                        <p className="text-[10px] opacity-70">{agent.description}</p>
+                      </div>
+                    </div>
+                  </div>
+                )
+              })}
+            </div>
+
+            <p className="text-[10px] text-muted-foreground/60 text-center mt-2">
+              Each advisor has its own dedicated Knowledge Base
+            </p>
           </div>
         )}
       </div>

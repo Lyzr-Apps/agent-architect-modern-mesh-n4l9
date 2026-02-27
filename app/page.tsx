@@ -2,13 +2,21 @@
 
 import React, { useState, useEffect, useCallback } from 'react'
 import { callAIAgent } from '@/lib/aiAgent'
-import { FiCpu } from 'react-icons/fi'
+import { FiCpu, FiGitMerge } from 'react-icons/fi'
 import { Switch } from '@/components/ui/switch'
 import ChatSidebar from './sections/ChatSidebar'
 import ChatArea from './sections/ChatArea'
 
 // ---- Constants ----
-const AGENT_ID = '69a16f49c630aea0386ccce2'
+const AGENT_ID = '69a177acc9b0fb4e32c2e665'
+
+// Sub-agent info for status display
+const SUB_AGENTS = [
+  { id: '69a1773c3089928782cb8c7c', name: 'Model Selection', short: 'Models' },
+  { id: '69a17753c630aea0386cccff', name: 'Agent Creation', short: 'Agents' },
+  { id: '69a17771095ad0316e3ee76b', name: 'Knowledge Base', short: 'KB' },
+  { id: '69a17790095ad0316e3ee76f', name: 'Orchestration', short: 'Orchestration' },
+]
 const STORAGE_KEY = 'arch-advisor-consultations'
 
 // ---- Types ----
@@ -423,12 +431,21 @@ export default function Page() {
             <div className="flex items-center gap-2">
               <div className={`w-2 h-2 rounded-full ${activeAgentId ? 'bg-green-500 animate-pulse' : 'bg-muted-foreground/30'}`} />
               <span className="text-muted-foreground">
-                {activeAgentId ? 'Architecture Advisor analyzing...' : 'Architecture Advisor ready'}
+                {activeAgentId ? 'Manager orchestrating 4 advisors...' : 'Architecture Manager ready'}
               </span>
             </div>
             <div className="hidden sm:flex items-center gap-1.5 text-muted-foreground/60">
-              <FiCpu className="w-3 h-3" />
-              <span>Agent: {AGENT_ID.slice(0, 8)}...</span>
+              <FiGitMerge className="w-3 h-3" />
+              <span>Manager + {SUB_AGENTS.length} sub-agents</span>
+            </div>
+            {/* Sub-agent indicators */}
+            <div className="hidden md:flex items-center gap-2">
+              {SUB_AGENTS.map((sa) => (
+                <div key={sa.id} className="flex items-center gap-1">
+                  <div className={`w-1.5 h-1.5 rounded-full ${activeAgentId ? 'bg-blue-400 animate-pulse' : 'bg-muted-foreground/20'}`} />
+                  <span className="text-muted-foreground/50">{sa.short}</span>
+                </div>
+              ))}
             </div>
           </div>
 

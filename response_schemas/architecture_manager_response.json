@@ -1,0 +1,20 @@
+{
+  "agent_name": "Architecture Manager",
+  "agent_id": "69a177acc9b0fb4e32c2e665",
+  "description": "Manager agent that coordinates 4 specialized advisors to produce comprehensive architecture recommendations",
+  "agent_type": "json",
+  "accessor": "json",
+  "has_module_outputs": false,
+  "is_manager": true,
+  "sub_agents": [
+    {"agent_id": "69a1773c3089928782cb8c7c", "name": "Model Selection Advisor"},
+    {"agent_id": "69a17753c630aea0386cccff", "name": "Agent Creation Advisor"},
+    {"agent_id": "69a17771095ad0316e3ee76b", "name": "Knowledge Base Advisor"},
+    {"agent_id": "69a17790095ad0316e3ee76f", "name": "Orchestration Advisor"}
+  ],
+  "response_schema": {
+    "recommendation": "string",
+    "architecture_pattern": "string",
+    "summary": "string"
+  }
+}

@@ -1,7 +1,7 @@
 'use client'
 
 import React, { useState, useRef, useEffect } from 'react'
-import { FiSend, FiUser, FiCpu, FiAlertCircle, FiRefreshCw, FiLayers, FiDatabase, FiTool, FiMenu } from 'react-icons/fi'
+import { FiSend, FiUser, FiCpu, FiAlertCircle, FiRefreshCw, FiLayers, FiDatabase, FiTool, FiMenu, FiGitMerge } from 'react-icons/fi'
 import { Button } from '@/components/ui/button'
 import { ScrollArea } from '@/components/ui/scroll-area'
 import RecommendationCard from './RecommendationCard'
@@ -44,11 +44,29 @@ const EXAMPLE_CHIPS = [
 ]
 
 function SkeletonLoader() {
+  const advisors = [
+    { name: 'Model Selection Advisor', color: 'bg-blue-100' },
+    { name: 'Agent Creation Advisor', color: 'bg-emerald-100' },
+    { name: 'Knowledge Base Advisor', color: 'bg-purple-100' },
+    { name: 'Orchestration Advisor', color: 'bg-orange-100' },
+  ]
   return (
     <div className="bg-white/75 backdrop-blur-[16px] border border-white/[0.18] shadow-md rounded-[0.875rem] p-5 space-y-4">
-      <div className="flex items-center gap-3">
-        <div className="h-7 w-36 bg-muted rounded-full animate-pulse" />
+      {/* Orchestration status */}
+      <div className="flex items-center gap-2 text-xs text-muted-foreground mb-2">
+        <div className="w-4 h-4 border-2 border-primary/40 border-t-primary rounded-full animate-spin" />
+        <span>Manager coordinating 4 advisors...</span>
       </div>
+      {/* Advisor progress indicators */}
+      <div className="grid grid-cols-2 gap-2 mb-3">
+        {advisors.map((a) => (
+          <div key={a.name} className={`flex items-center gap-2 px-3 py-2 rounded-lg ${a.color} animate-pulse`}>
+            <div className="w-2 h-2 rounded-full bg-current opacity-40" />
+            <span className="text-[11px] font-medium opacity-60">{a.name}</span>
+          </div>
+        ))}
+      </div>
+      <div className="h-7 w-36 bg-muted rounded-full animate-pulse" />
       <div className="h-4 w-3/4 bg-muted rounded animate-pulse" />
       <div className="space-y-3 mt-4">
         {[1, 2, 3].map((i) => (
@@ -73,18 +91,39 @@ function WelcomeState({ onChipClick }: { onChipClick: (prompt: string) => void }
   return (
     <div className="flex flex-col items-center justify-center h-full px-6 py-16 text-center">
       <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center mb-6 shadow-lg shadow-blue-500/20">
-        <FiLayers className="w-8 h-8 text-white" />
+        <FiGitMerge className="w-8 h-8 text-white" />
       </div>
       <h2 className="text-2xl font-bold text-foreground mb-2">Agent Architecture Advisor</h2>
       <p className="text-muted-foreground max-w-md mb-2 text-sm leading-relaxed">
-        Describe your use case and get an expert recommendation on the best Lyzr agent architecture pattern, including agent configuration, knowledge base setup, and tool connectors.
+        Describe your use case and get a comprehensive architecture recommendation. A manager agent orchestrates 4 specialized advisors -- each analyzing your use case through a different lens.
       </p>
+
+      {/* Orchestration visual */}
+      <div className="flex items-center gap-3 mb-6">
+        <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-blue-50 border border-blue-200 text-blue-700">
+          <FiCpu className="w-3 h-3" />
+          <span className="text-[11px] font-medium">Models</span>
+        </div>
+        <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-700">
+          <FiTool className="w-3 h-3" />
+          <span className="text-[11px] font-medium">Agents</span>
+        </div>
+        <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-purple-50 border border-purple-200 text-purple-700">
+          <FiDatabase className="w-3 h-3" />
+          <span className="text-[11px] font-medium">KB</span>
+        </div>
+        <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg bg-orange-50 border border-orange-200 text-orange-700">
+          <FiLayers className="w-3 h-3" />
+          <span className="text-[11px] font-medium">Orchestration</span>
+        </div>
+      </div>
+
       <div className="flex items-center gap-2 text-xs text-muted-foreground/60 mb-8">
-        <FiDatabase className="w-3.5 h-3.5" />
-        <span>Powered by Lyzr Studio guidelines</span>
+        <FiGitMerge className="w-3.5 h-3.5" />
+        <span>Manager-Subagent orchestration</span>
         <span className="mx-1">|</span>
-        <FiTool className="w-3.5 h-3.5" />
-        <span>Architecture best practices</span>
+        <FiDatabase className="w-3.5 h-3.5" />
+        <span>4 dedicated Knowledge Bases</span>
       </div>
       <div className="space-y-2 w-full max-w-lg">
         <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-3">Try an example</p>
@@ -217,11 +256,11 @@ export default function ChatArea({ messages, isLoading, error, onSendMessage, on
         </button>
         <div className="flex items-center gap-3 flex-1">
           <div className="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center shadow-sm">
-            <FiLayers className="w-5 h-5 text-white" />
+            <FiGitMerge className="w-5 h-5 text-white" />
           </div>
           <div>
             <h1 className="font-bold text-foreground text-base leading-tight">Agent Architecture Advisor</h1>
-            <p className="text-xs text-muted-foreground">Powered by Lyzr Studio guidelines</p>
+            <p className="text-xs text-muted-foreground">Manager + 4 Specialized Advisors</p>
           </div>
         </div>
       </div>

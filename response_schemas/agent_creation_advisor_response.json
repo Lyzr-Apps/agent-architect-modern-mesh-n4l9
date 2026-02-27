@@ -1,0 +1,14 @@
+{
+  "agent_name": "Agent Creation Advisor",
+  "agent_id": "69a17753c630aea0386cccff",
+  "description": "Specializes in recommending agent types, configurations, tool integrations, and best practices.",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "is_manager": false,
+  "response_schema": {
+    "agent_configurations": "string",
+    "tool_connectors": "string",
+    "creation_notes": "string"
+  }
+}

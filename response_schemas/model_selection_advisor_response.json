@@ -1,0 +1,14 @@
+{
+  "agent_name": "Model Selection Advisor",
+  "agent_id": "69a1773c3089928782cb8c7c",
+  "description": "Specializes in recommending the right LLM provider and model for each agent in a use case.",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "is_manager": false,
+  "response_schema": {
+    "model_recommendations": "string",
+    "agents_table": "string",
+    "key_considerations": "string"
+  }
+}

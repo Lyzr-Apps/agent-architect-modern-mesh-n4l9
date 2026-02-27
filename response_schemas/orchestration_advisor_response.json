@@ -1,0 +1,14 @@
+{
+  "agent_name": "Orchestration Advisor",
+  "agent_id": "69a17790095ad0316e3ee76f",
+  "description": "Specializes in recommending agent orchestration patterns and workflow design.",
+  "agent_type": "json",
+  "accessor": "result",
+  "has_module_outputs": false,
+  "is_manager": false,
+  "response_schema": {
+    "architecture_pattern": "string",
+    "workflow_design": "string",
+    "implementation_notes": "string"
+  }
+}
